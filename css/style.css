@@ -1,0 +1,111 @@
+:root {
+  --color-bg: #F5F5DC;
+  --color-text: #743131;
+  --color-primary: #487761;
+  --color-accent: #ff7043;
+  --color-heading: #000000;
+  --color-brand: #000000;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background 0.5s, color 0.3s;
+}
+
+body.dark {
+  --color-bg: #121212;
+  --color-text: #e0e0e0;
+  --color-primary: #bb86fc;
+  --color-accent: #03dac6;
+  --color-heading: #ffffff;
+  --color-brand: #008f7c;
+}
+
+/* Encabezado y pie */
+header, footer {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 1rem;
+}
+
+/* Títulos */
+h1 {
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--color-heading);
+}
+
+/* Marca */
+.brand {
+  font-size: 1.7rem;
+  font-family: serif;
+  color: var(--color-brand);
+  text-decoration: none;
+  display: block;
+  text-align: center;
+}
+
+/* Navegación con enlaces directos (sin <ul>) */
+nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+nav a {
+  text-decoration: none;
+  color: inherit;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+nav a:hover {
+  background: rgba(0,0,0,0.08);
+}
+
+/* Si en el futuro usas un menú hamburguesa, podés alternar esta clase */
+nav.is-hidden { display: none; }
+
+/* Botones */
+button {
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  border-radius: 8px;
+  transition: background 0.3s, transform 0.2s;
+}
+button:hover {
+  transform: scale(1.05);
+  background: var(--color-accent);
+  color: #000;              /* asegura contraste sobre el accent */
+}
+
+/* Contenido principal con Grid */
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* Animacion */
+.fade-in { opacity: 0; animation: fadeIn 1.2s ease forwards; }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* Breakpoints */
+@media (max-width: 1200px) {
+  main { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 992px) {
+  /* si queres ocultar el nav en mobile: */
+  /* nav { display: none; } */
+  main { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  main { grid-template-columns: 1fr; }
+}

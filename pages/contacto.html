@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Meta datos y estilos -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario de contacto">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../assets/icons/carrito.png">
+  <title>Contacto - Shop</title>
+</head>
+<body>
+  <!-- Encabezado con navegación -->
+  <header class="site-header">
+    <div class="container">
+      <!-- Enlace al inicio / logo -->
+      <a class="brand" href="../index.html">Importado Libre</a>
+      <!-- Barra de navegación -->
+      <nav class="barra" aria-label="barra">
+        <a href="../index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="carrito.html">Carrito</a>
+        <a href="contacto.html" aria-current="page">Contacto</a>
+      </nav>
+      <!-- Botón para cambiar entre temas -->
+      <button id="theme-toggle" class="boton" aria-label="Tema">Tema</button>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="contenido">
+    <section class="fade-in">
+      <h1>Contacto</h1>
+
+      <form id="contact-form" novalidate>
+        <!-- Campo nombre -->
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" required minlength="2" maxlength="60" autocomplete="name">
+        </div>
+
+        <!-- Campo email -->
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" inputmode="email">
+        </div>
+
+        <!-- Campo teléfono -->
+        <div class="field">
+          <label for="telefono">Telefono</label>
+          <input id="telefono" name="telefono" type="tel"
+                 pattern="^[0-9\\-\\s\\(\\)\\+]{6,}$"
+                 placeholder="+54 9 11 1234-5678" autocomplete="tel">
+        </div>
+
+        <!-- Campo fecha -->
+        <div class="field">
+          <label for="fecha">Fecha de nacimiento</label>
+          <input id="fecha" name="fecha" type="date">
+        </div>
+
+        <!-- Campo genero -->
+        <div class="field">
+          <label for="genero">Genero</label>
+          <select id="genero" name="genero">
+            <option value="">Seleccione</option>
+            <option value="m">Masculino</option>
+            <option value="f">Femenino</option>
+            <option value="o">Otro</option>
+            <option value="ns">Prefiero no decir</option>
+          </select>
+        </div>
+
+        <!-- Aceptar términos -->
+        <fieldset class="field">
+          <legend>Terminos</legend>
+          <label for="terminos">
+            <input id="terminos" name="terminos" type="checkbox" required>
+            Acepto terminos y condiciones
+          </label>
+        </fieldset>
+
+        <button type="submit" class="btn-primary">Enviar</button>
+      </form>
+
+      <div id="feedback" aria-live="polite" role="status"></div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container">
+      <small>© 2025 Todos los derechos reservados</small>
+    </div>
+  </footer>
+  <!-- Script principal -->
+  <script src="../js/script.js" defer></script>
+</body>
+</html>
